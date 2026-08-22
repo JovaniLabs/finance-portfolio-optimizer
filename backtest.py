@@ -75,8 +75,14 @@ Metrics reported:
         'benchmark_returns' : pd.Series - daily benchmark returns
         'equity_curve'      : pd.DataFrame - cumulative wealth (porfolio + benchmark)
         'drawdown'          : pd.Series - portfolio drawdown series 
-        'rolling_vol'       : pd.Series - 63- day rolling annualised volatility 
+        'rolling_vol'       : pd.Series - 63 - day rolling annualised volatility 
         'rolling_sharpe'    : pd.Series - 252-day rolling Sharpe
         'summary'           : dict      - key performance metrics 
         """
         # Align dates
+        common_idx = prices.index.intersection(benchmark_prices.index)
+        prices     = prices.loc[common_idx]
+        bench      = benchmark_prices.loc[common_idx]
+
+        # Daily returns
+        
